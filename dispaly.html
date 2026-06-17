@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Two Clocks</title>
+    <style>
+        body{
+            margin:0;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background-color:#841adb;
+            font-family:Arial, sans-serif;
+        }
+
+        .container{
+            text-align:center;
+        }
+
+        .clock-box{
+        
+            background:rgb(165, 213, 231);
+            font-size:50px;
+            border:3px solid rgb(192, 244, 192);
+            padding:20px 40px;
+            border-radius:10px;
+            margin:20px;
+        }
+
+        .digital-clock{
+            color:rgb(243, 240, 242);
+            background:rgb(81, 153, 177);
+            font-size:60px;
+            border:3px solid rgb(44, 42, 42);
+            padding:20px 40px;
+            border-radius:10px;
+            margin:20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <h2>Fixed Time Clock</h2>
+        <div id="fixedClock" class="clock-box"></div>
+
+        <h2>Current Time Clock</h2>
+        <div id="clock" class="digital-clock"></div>
+
+    </div>
+
+    <script>
+        // Fixed Time Clock
+        function displayFixedClock() {
+            let time = "12:13:40";
+            document.getElementById("fixedClock").innerHTML = time;
+        }
+
+        // Current Time Clock
+        function updateClock() {
+            let now = new Date();
+
+            let hours = String(now.getHours()).padStart(2, '0');
+            let minutes = String(now.getMinutes()).padStart(2, '0');
+            let seconds = String(now.getSeconds()).padStart(2, '0');
+
+            document.getElementById("clock").innerHTML =
+                hours + ":" + minutes + ":" + seconds;
+        }
+
+        displayFixedClock();
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+
+</body>
+</html>
